@@ -4,7 +4,7 @@ import axios from 'axios'
 const API_URL = import.meta.env.VITE_API_URL ||
   (import.meta.env.DEV
     ? 'http://localhost:5000'
-    : 'https://cybernex-mmvx.onrender.com')
+    : 'https://cybernex-1-vg30.onrender.com')
 
 const api = axios.create({ baseURL: `${API_URL}/api` })
 
