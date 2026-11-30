@@ -9,7 +9,7 @@ import aiRoutes from './routes/aiRoutes.js'
 
 dotenv.config()
 const app = express()
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }))
+app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173'  || 'https://cybernex-frontend.onrender.com'}))
 app.use(express.json({ limit: '1mb' }))
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 200, standardHeaders: 'draft-7', legacyHeaders: false }))
 app.get('/', (_req, res) => res.json({ message: 'CYBERNEX API is online', status: 'ok' }))
