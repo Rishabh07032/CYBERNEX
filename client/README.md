@@ -1,16 +1,20 @@
-# React + Vite
+# CYBERNEX
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Run the complete app locally
 
-Currently, two official plugins are available:
+From this `client` folder, run:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm run dev:fullstack
+```
 
-## React Compiler
+Open the local URL printed by Vite. This starts both the React client and the API; the Vite proxy forwards `/api` requests to the API server.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The API needs a working `server/.env` with `MONGO_URI` and `JWT_SECRET`. If MongoDB Atlas rejects the connection, add the current machine's public IP to the cluster's Network Access allowlist. Until MongoDB connects, the API stays online and returns a clear database connection message for sign-in and data requests.
 
-## Expanding the ESLint configuration
+## Build and lint the client
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```sh
+npm run build
+npm run lint
+```
