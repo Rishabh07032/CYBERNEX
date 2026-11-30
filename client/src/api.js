@@ -1,9 +1,14 @@
 
 import axios from 'axios'
 
-const API_URL = import.meta.env.VITE_API_URL || ''
+const API_URL = import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV
+    ? 'http://localhost:5000'
+    : 'https://cybernex-mmvx.onrender.com')
 
-const api = axios.create({ baseURL: `${API_URL}/api` })
+const api = axios.create({
+  baseURL: `${API_URL.replace(/\/$/, '')}/api`
+})
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('cybernex_token')
@@ -12,3 +17,4 @@ api.interceptors.request.use((config) => {
 })
 
 export default api
+
