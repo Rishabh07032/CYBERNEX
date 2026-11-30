@@ -251,7 +251,20 @@ function IntelligencePage({ cases, onAnalyze }) {
 }
 
 export default function App() {
-  const [session, setSession] = useState(() => ({ token: localStorage.getItem('cybernex_token'), user: JSON.parse(localStorage.getItem('cybernex_user') || 'null') }))
+  const [session, setSession] = useState(() => {
+    const token = localStorage.getItem('cybernex_token')
+    let user = null
+
+    try {
+      const storedUser = localStorage.getItem('cybernex_user')
+      user = storedUser ? JSON.parse(storedUser) : null
+    } catch {
+      // A stale or corrupted browser value should not prevent the app from loading.
+      localStorage.removeItem('cybernex_user')
+    }
+
+    return { token, user }
+  })
   const [page, setPage] = useState('overview')
   const [cases, setCases] = useState([])
   const [loading, setLoading] = useState(false)
